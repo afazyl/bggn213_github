@@ -1,0 +1,234 @@
+---
+title: "Class08: Unsupervised Learning Analysis of Human Breast Cancer Cells"
+author: "Adina Fazyl"
+format: pdf
+toc: true
+---
+## Exploratory data analysis
+### Preparing the data
+
+```{r}
+fna.data <- "WisconsinCancer.csv"
+wisc.df <- read.csv(fna.data, row.names=1)
+head(wisc.df, 4)
+```
+
+```{r}
+wisc.data <- wisc.df[,-1]
+head(wisc.data, 4)
+```
+```{r}
+diagnosis <- wisc.df$diagnosis
+head (diagnosis, 4)
+```
+> Q1. How many observations are in this dataset?
+Answer is 569
+
+```{r}
+obs <- nrow(wisc.df)
+obs
+```
+> Q2. How many of the observations have a malignant diagnosis?
+Answer is 212
+
+```{r}
+wisc.df$diagnosis
+```
+
+
+```{r}
+sum(wisc.df$diagnosis == "M")
+```
+```{r}
+table (wisc.df$diagnosis)
+```
+
+
+
+> Q3. How many variables/features in the data are suffixed with _mean?
+Answer is 10
+
+```{r}
+y <- grep("_mean", colnames(wisc.df))
+length(y)
+```
+
+## Principal Component Analysis
+
+```{r}
+colMeans(wisc.data)
+apply(wisc.data,2,sd)
+```
+```{r}
+
+wisc.pr <- prcomp(wisc.data, scale=T)
+```
+
+```{r}
+summary(wisc.pr)
+```
+>Q4. From your results, what proportion of the original variance is captured by the first principal component (PC1)?
+Answer: 44.27%
+>Q5. How many principal components (PCs) are required to describe at least 70% of the original variance in the data?
+Answer: 3PCs (looking at cumulative proportion)
+>Q6. How many principal components (PCs) are required to describe at least 90% of the original variance in the data?
+Answer: 7PCs (looking at cumulative proportion)
+
+### Interpreting PCA results
+
+```{r}
+biplot(wisc.pr)
+```
+>Q7. What stands out to you about this plot? Is it easy or difficult to understand? Why?
+Answer: It is too crowded. Difficult to understand.Nothing is colored by B or M, so I can’t tell whether PC1/PC2 separate the groups.
+
+```{r}
+library(ggplot2)
+```
+
+```{r}
+ggplot(wisc.pr$x) +
+  aes(PC1, PC2, col=diagnosis)+
+  geom_point()
+```
+
+>Q8. Generate a similar plot for principal components 1 and 3. 
+
+```{r}
+ggplot(wisc.pr$x) +
+  aes(PC1, PC3, col=diagnosis)+
+  geom_point()
+```
+
+### Variance explained
+
+```{r}
+pr.var <- wisc.pr$sdev^2
+head(pr.var)
+```
+
+```{r}
+pve <- pr.var / sum(pr.var)
+plot(c(1,pve), xlab = "Principal Component", 
+     ylab = "Proportion of Variance Explained", 
+     ylim = c(0, 1), type = "o")
+```
+
+```{r}
+# Alternative scree plot of the same data, note data driven y-axis
+barplot(pve, ylab = "Percent of Variance Explained",
+     names.arg=paste0("PC",1:length(pve)), las=2, axes = FALSE)
+axis(2, at=pve, labels=round(pve,2)*100 )
+```
+
+### Communicating PCA results
+
+```{r}
+# Loading for concave.points_mean on PC1
+wisc.pr$rotation["concave.points_mean", 1]
+
+# Rank all PC1 loadings by absolute value
+sort(abs(wisc.pr$rotation[, 1]), decreasing = TRUE)
+```
+>Q9. For the first principal component, what is the component of the loading vector (i.e. wisc.pr$rotation[,1]) for the feature concave.points_mean? This tells us how much this original feature contributes to the first PC. Are there any features with larger contributions than this one?
+Answer: -0.261
+
+## Hierarchical clustering
+
+```{r}
+data.scaled <- scale(wisc.data)
+data.dist   <- dist(data.scaled) 
+wisc.hclust <- hclust(data.dist, method = "complete")
+plot(wisc.hclust)
+abline(h = 19, col = "red", lty=2)
+```
+
+>Q10. Using the plot() and abline() functions, what is the height at which the clustering model has 4 clusters?
+Answer: Just below 20.
+
+### Using different methods
+
+> Q12. Which method gives your favorite results for the same data.dist dataset? Explain your reasoning.
+Answer: ward.D2. It produces two balanced clusters.
+
+## Combining Methods
+### Clustering on PCA results
+
+```{r}
+wisc.pr.hclust <- hclust(dist(wisc.pr$x[, 1:7]), method = "ward.D2")
+
+plot(wisc.pr.hclust, labels=F)
+```
+
+
+```{r}
+grps <- cutree(wisc.pr.hclust, k=2)
+table(grps)
+```
+
+```{r}
+table(grps, diagnosis)
+```
+
+TP: 329
+FP: 28
+TN: 188
+FN: 24
+
+
+
+```{r}
+ggplot(wisc.pr$x) +
+  aes(PC1, PC2) +
+  geom_point(col=grps)
+```
+
+```{r}
+wisc.pr.hclust.clusters <- cutree(wisc.pr.hclust, k = 2)
+table(wisc.pr.hclust.clusters, diagnosis)
+
+```
+TP: 329
+FP: 28
+TN: 188
+FN: 24
+
+>Q13. How well does the newly created hclust model with two clusters separate out the two “M” and “B” diagnoses?
+Answer: The two clusters correspond pretty well to the diagnoses. Cluster 1 is mostly M and cluster 2 is mostly B.
+
+
+```{r}
+wisc.hclust.clusters <- cutree(wisc.hclust, k = 4)
+table(wisc.hclust.clusters, diagnosis)
+```
+
+>Q14. How well do the hierarchical clustering models you created in the previous sections (i.e. without first doing PCA) do in terms of separating the diagnoses? Again, use the table() function to compare the output of each model (wisc.hclust.clusters and wisc.pr.hclust.clusters) with the vector containing the actual diagnoses.
+Answer: Clusters 2 and 4 are very small, which matches the tiny branches seen in the Q10 dendrogram.
+
+
+## Sensitivity/Specificity
+Sensitivity: TP/(TP+FN)
+Specificity: TN/(TN+FP)
+
+
+
+## Prediction
+
+```{r}
+url <- "new_samples.csv"
+new <- read.csv(url)
+npc <- predict(wisc.pr, newdata=new)
+npc
+```
+
+```{r}
+plot(wisc.pr$x[,1:2], col=grps)
+points(npc[,1], npc[,2], col="blue", pch=16, cex=3)
+text(npc[,1], npc[,2], c(1,2), col="white")
+```
+
+> Q16. Which of these new patients should we prioritize for follow up based on your results?
+Answer: patient 2.
+Patient 2 has PC1=−4.75. 
+
+
