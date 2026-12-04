@@ -82,7 +82,7 @@ A useful function to get us started is the base R `sample()` function.
 sample(x=1:10, size=1)
 ```
 
-    [1] 1
+    [1] 2
 
 Let’s make a random di-nucleotide sequence
 
@@ -90,7 +90,7 @@ Let’s make a random di-nucleotide sequence
 sample(c("A", "C", "G", "T"), size = 5, replace =T)
 ```
 
-    [1] "G" "C" "T" "A" "C"
+    [1] "A" "T" "A" "A" "C"
 
 This is our working “snipet” of code that does what we want so lets make
 it function.
@@ -104,14 +104,14 @@ generate_dna <- function(seq_length) {
 generate_dna(6)
 ```
 
-    [1] "T" "G" "G" "T" "A" "A"
+    [1] "G" "A" "T" "A" "T" "G"
 
 ``` r
 x <- generate_dna(6)
 x
 ```
 
-    [1] "A" "A" "C" "G" "G" "G"
+    [1] "G" "T" "G" "G" "G" "T"
 
 ### Optional format switch
 
@@ -128,7 +128,7 @@ A base R function that might help us here is `paste()`
 paste(x, collapse = "")
 ```
 
-    [1] "AACGGG"
+    [1] "GTGGGT"
 
 ``` r
 generate_dna <- function(seq_length) {
@@ -141,7 +141,7 @@ generate_dna <- function(seq_length) {
 generate_dna(6)
 ```
 
-    [1] "CCGCCT"
+    [1] "AAGTCG"
 
 We want to allow the user to pick the format, for this we can use a
 TRUE/FALSE kind of input argument…
@@ -164,7 +164,7 @@ generate_dna(6, fasta=T)
 
     Hello.....is it me you are looking for...
 
-    [1] "TACAGT"
+    [1] "ACAGAG"
 
 ``` r
 x <- generate_dna(6, fasta=T)
@@ -194,7 +194,7 @@ x <- generate_dna(6)
 ```
 
     >len6
-    GATGAG
+    TAACAT
 
 ## Protein sequence generator
 
@@ -215,31 +215,31 @@ y <- generate_protein(10)
 ```
 
     >id.10
-    ILWPLLLYCT
+    MQWMLTIGHN
 
 ``` r
 sapply(6:13, generate_protein)
 ```
 
     >id.6
-    TANLRS
+    IINQWV
     >id.7
-    RQIFHAF
+    CAWNTWY
     >id.8
-    EPVQFDPV
+    CGKYFTWT
     >id.9
-    SFAASHLSR
+    QARTRALLV
     >id.10
-    YYDPIYAWKI
+    TMITYWDMEL
     >id.11
-    ALLQSCCGYNC
+    HHHIAMRHINR
     >id.12
-    WSRKKLIVYPEW
+    AGMACRVKHTQY
     >id.13
-    FEDCQSHWEFDKE
+    MIHPWQCTGKGDI
 
-    [1] "TANLRS"        "RQIFHAF"       "EPVQFDPV"      "SFAASHLSR"    
-    [5] "YYDPIYAWKI"    "ALLQSCCGYNC"   "WSRKKLIVYPEW"  "FEDCQSHWEFDKE"
+    [1] "IINQWV"        "CAWNTWY"       "CGKYFTWT"      "QARTRALLV"    
+    [5] "TMITYWDMEL"    "HHHIAMRHINR"   "AGMACRVKHTQY"  "MIHPWQCTGKGDI"
 
 ``` r
 for(i in 6:13){
@@ -248,21 +248,21 @@ for(i in 6:13){
 ```
 
     >id.6
-    NKWTWV
+    TIKWRG
     >id.7
-    MTICYMP
+    MVDPSGI
     >id.8
-    WDWFIMPS
+    QGDTAIYL
     >id.9
-    ENPWDDPCV
+    AWECPTEYH
     >id.10
-    LQLHTVSISN
+    MWSWFLCHQN
     >id.11
-    IQYTGFRLIAS
+    AAFKGSTHFHH
     >id.12
-    WIDRRHTQRVFD
+    LQCVLMMWPADC
     >id.13
-    CKPTGMTLMVMCI
+    PPIRCRAKHSYLV
 
 > Q. Are these sequences unique in Nature
 
