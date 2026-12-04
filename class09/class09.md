@@ -229,7 +229,7 @@ adk
 m <- nma(adk)
 ```
 
-     Building Hessian...        Done in 0.008 seconds.
+     Building Hessian...        Done in 0.009 seconds.
      Diagonalizing Hessian...   Done in 0.173 seconds.
 
 ``` r

@@ -90,7 +90,7 @@ Let’s make a random di-nucleotide sequence
 sample(c("A", "C", "G", "T"), size = 5, replace =T)
 ```
 
-    [1] "A" "T" "A" "A" "C"
+    [1] "C" "C" "G" "G" "T"
 
 This is our working “snipet” of code that does what we want so lets make
 it function.
@@ -104,14 +104,14 @@ generate_dna <- function(seq_length) {
 generate_dna(6)
 ```
 
-    [1] "G" "A" "T" "A" "T" "G"
+    [1] "C" "C" "C" "G" "T" "C"
 
 ``` r
 x <- generate_dna(6)
 x
 ```
 
-    [1] "G" "T" "G" "G" "G" "T"
+    [1] "G" "G" "G" "G" "C" "T"
 
 ### Optional format switch
 
@@ -128,7 +128,7 @@ A base R function that might help us here is `paste()`
 paste(x, collapse = "")
 ```
 
-    [1] "GTGGGT"
+    [1] "GGGGCT"
 
 ``` r
 generate_dna <- function(seq_length) {
@@ -141,7 +141,7 @@ generate_dna <- function(seq_length) {
 generate_dna(6)
 ```
 
-    [1] "AAGTCG"
+    [1] "AGAAGT"
 
 We want to allow the user to pick the format, for this we can use a
 TRUE/FALSE kind of input argument…
@@ -164,7 +164,7 @@ generate_dna(6, fasta=T)
 
     Hello.....is it me you are looking for...
 
-    [1] "ACAGAG"
+    [1] "ACGCTC"
 
 ``` r
 x <- generate_dna(6, fasta=T)
@@ -194,7 +194,7 @@ x <- generate_dna(6)
 ```
 
     >len6
-    TAACAT
+    CATAGC
 
 ## Protein sequence generator
 
@@ -215,31 +215,31 @@ y <- generate_protein(10)
 ```
 
     >id.10
-    MQWMLTIGHN
+    FDRNKCYGPC
 
 ``` r
 sapply(6:13, generate_protein)
 ```
 
     >id.6
-    IINQWV
+    IGMECM
     >id.7
-    CAWNTWY
+    ALPEHCW
     >id.8
-    CGKYFTWT
+    NVNTLATA
     >id.9
-    QARTRALLV
+    KLVYIAVQE
     >id.10
-    TMITYWDMEL
+    VHMHRWHLEQ
     >id.11
-    HHHIAMRHINR
+    IWIKCELTQCS
     >id.12
-    AGMACRVKHTQY
+    KFDAKDNHRYYT
     >id.13
-    MIHPWQCTGKGDI
+    TFTMKIIEGCSNE
 
-    [1] "IINQWV"        "CAWNTWY"       "CGKYFTWT"      "QARTRALLV"    
-    [5] "TMITYWDMEL"    "HHHIAMRHINR"   "AGMACRVKHTQY"  "MIHPWQCTGKGDI"
+    [1] "IGMECM"        "ALPEHCW"       "NVNTLATA"      "KLVYIAVQE"    
+    [5] "VHMHRWHLEQ"    "IWIKCELTQCS"   "KFDAKDNHRYYT"  "TFTMKIIEGCSNE"
 
 ``` r
 for(i in 6:13){
@@ -248,21 +248,21 @@ for(i in 6:13){
 ```
 
     >id.6
-    TIKWRG
+    PKLHCW
     >id.7
-    MVDPSGI
+    QEMTVKI
     >id.8
-    QGDTAIYL
+    HDPMAFAC
     >id.9
-    AWECPTEYH
+    CTMWKWMTV
     >id.10
-    MWSWFLCHQN
+    WACSPFACQD
     >id.11
-    AAFKGSTHFHH
+    FYTRKPCIEVH
     >id.12
-    LQCVLMMWPADC
+    HKNPLKYLCWMT
     >id.13
-    PPIRCRAKHSYLV
+    EQSPLSFISKPDK
 
 > Q. Are these sequences unique in Nature
 

@@ -1,0 +1,69 @@
+---
+title: "Class 17: Genome informatics"
+author: "Adina Fazyl"
+format: pdf
+---
+
+```{r}
+url <- "https://bioboot.github.io/bggn213_W19/class-material/rs8067378_ENSG00000172057.6.txt"
+expr <- read.table(url, header = TRUE)
+```
+
+```{r}
+head(expr)
+summary(expr)
+```
+
+```{r}
+table(expr$geno)
+```
+
+```{r}
+tapply(expr$exp, expr$geno, median)
+```
+```{r}
+tapply(expr$exp, expr$geno, summary)
+```
+
+> Q13. Read this file into R and determine the sample size for each genotype and their
+corresponding median expression levels for each of these genotypes.
+
+> Answer: Across the 462 total samples in the population dataset, the sample sizes and corresponding median ORMDL3 expression levels:
+A/A: n=108 samples, median expression = 31.25
+A/G: n=233 samples, median expression = 25.06
+G/G:n=121 samples, median expression = 20.07
+
+
+```{r}
+plot <- boxplot(exp ~ geno, data = expr,
+              xlab = "Genotype",
+              ylab = "Expression",
+             # main = "ORMDL3 Expression by rs8067378 Genotype",
+              col = c("orange", "green", "blue"),
+              notch = TRUE)
+```
+
+
+
+
+```{r}
+plot$n
+plot$stats[3, ]
+```
+
+
+```{r}
+library(ggplot2)
+
+ggplot(expr, aes(x = geno, y = exp, fill = geno)) +
+  geom_boxplot(notch = TRUE, outlier.shape = NA) +
+  geom_jitter() +
+  labs(x = "Genotype", y = "Expression") +
+  theme(legend.position = "none")
+```
+> Q14. Generate a boxplot with a box per genotype, what could you infer from the relative
+expression value between A/A and G/G displayed in this plot? Does the SNP effect the
+expression of ORMDL3?
+
+> Answer: Individuals with the A/A genotype show substantially higher ORMDL3 expression (median 31.25) than individuals homozygous for the G/G genotype (median 20.07). Heterozygous A/G individuals display intermediate expression levels (median 25.06).
+Yes, the SNP affects ORMDL3 expression in an additive manner (A/A > A/G > G/G), where carrying one or two copies of the asthma-associated G allele is associated with progressively reduced ORMDL3 expression.
