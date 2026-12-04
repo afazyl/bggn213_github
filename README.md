@@ -2,9 +2,7 @@
 My classwork for [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Diego.
 
 ## Contents
-- Class 1: [Introduction to R]()
-- Class 2: [R basics]()
-- Class 3: [R data structures]()
+
 - Class 4: [R data wrangling]()
 - Class 5: [Data viz with ggplot](class05/class05.md)
 - Class 6: [R functions, CRAN and Bioconductor](class06/Untitled.md)
